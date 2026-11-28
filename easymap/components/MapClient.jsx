@@ -56,6 +56,7 @@ const PRICE_MARKS = [
   { value: 4, label: '$$$$' },
 ];
 
+const DEFAULT_VIEW_WIDTH_M = 4828; // ~3 miles
 const ACCENT = '#2563eb';
 const GRADIENT = 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)';
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
@@ -104,7 +105,11 @@ function MapController({ center, focus, bounds }) {
     if (bounds) map.flyToBounds(bounds, { padding: [32, 32], maxZoom: 16, duration: 0.6 });
   }, [bounds]);
   useEffect(() => {
-    if (center) map.setView(center, map.getZoom());
+    if (!center) return;
+    // show an area DEFAULT_VIEW_WIDTH_M wide (east-west) around the center
+    const [lat, lng] = center;
+    const dLng = (DEFAULT_VIEW_WIDTH_M / 2) / (111320 * Math.cos((lat * Math.PI) / 180));
+    map.fitBounds([[lat, lng - dLng], [lat, lng + dLng]], { padding: [0, 0], animate: false });
   }, [center]);
   useEffect(() => {
     if (focus) map.flyTo([focus.lat, focus.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
@@ -375,7 +380,7 @@ export default function MapClient() {
       {/* Right: map, then results */}
       <Box sx={{ order: 2, width: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Paper elevation={0} sx={{ ...card, overflow: 'hidden', height: 360 }}>
-          <MapContainer center={center} zoom={11} zoomControl={false} style={{ height: '100%', width: '100%' }}>
+          <MapContainer center={center} zoom={13} zoomSnap={0.25} zoomControl={false} style={{ height: '100%', width: '100%' }}>
             <MapController center={center} focus={focus} bounds={bounds} />
             <ZoomControl position="bottomright" />
             {cityStyle !== undefined && <LayersControl position="topright">
