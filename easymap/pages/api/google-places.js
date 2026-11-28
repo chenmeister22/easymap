@@ -1,4 +1,5 @@
 // pages/api/google-places.js
+import { mockPlaces } from "../../lib/mockPlaces";
 
 const PRICE_ACCEPTED = ["restaurant", "food", "cafe", "bar", "bakery"];
 
@@ -19,6 +20,21 @@ export default async function handler(req, res) {
     } = req.query;
 
     const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
+
+    // In development without a key, return fake places so the UI can be previewed.
+    if (!API_KEY && process.env.NODE_ENV !== "production") {
+      const results = mockPlaces({
+        lat: Number(lat),
+        lng: Number(lng),
+        radius,
+        types: types.split(","),
+        minprice: Number(minprice),
+        maxprice: Number(maxprice),
+        limit,
+      });
+      return res.status(200).json({ count: results.length, results, mock: true });
+    }
+
     if (!API_KEY) {
       return res.status(500).json({ error: "Missing Google API key" });
     }

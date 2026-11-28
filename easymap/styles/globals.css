@@ -1,0 +1,117 @@
+html,
+body,
+#__next {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Leaflet polish ---------- */
+.leaflet-container {
+  font-family: inherit;
+  background: #eef0f3;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: #0f172a !important;
+  border-bottom-color: #eef0f3 !important;
+}
+
+.leaflet-control-attribution {
+  border-radius: 8px 0 0 0;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(6px);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+  font-size: 13px;
+}
+
+/* ---------- Search origin pin ---------- */
+.em-origin {
+  position: relative;
+}
+
+.em-origin__dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.5);
+}
+
+.em-origin__pulse {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.25);
+  animation: em-pulse 2s ease-out infinite;
+}
+
+@keyframes em-pulse {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ---------- Result pins ---------- */
+.em-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: #fff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.em-pin span {
+  transform: rotate(45deg);
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.em-pin--active {
+  background: #2563eb;
+  transform: rotate(-45deg) scale(1.25);
+}
+
+.em-pin--active span {
+  color: #fff;
+}
+
+.leaflet-control-layers {
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+  font-size: 13px;
+}
+
+.leaflet-control-layers-expanded {
+  padding: 10px 14px !important;
+}
